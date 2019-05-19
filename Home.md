@@ -119,14 +119,14 @@ sudo service exchange-lendingbot start
 sudo service exchange-lendingbot status
 ```
 
-## Setup a webportal
+## Setup a web portal
 
 1. Allow firewall access. Replace _**<port>**_ with the port number configured for that lending both
 ```
 sudo ufw allow <port>/tcp
 ```
 
-2. Access webportal : http://ipaddress:port/lendingbot.html
+2. Access web portal : http://ipaddress:port/lendingbot.html
 
 > Every time any of the configuration is changed, the lending bot service needs to be restarted
 `sudo service exchange-lendingbot restart`
