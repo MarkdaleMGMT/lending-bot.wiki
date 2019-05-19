@@ -95,7 +95,7 @@ After=network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/python /root/exchange-lending-bot/lendingbot.py
+ExecStart=/usr/bin/python2.7 /root/exchange-lending-bot/lendingbot.py
 WorkingDirectory=/root/exchange-lending-bot
 RestartSec=10
 Restart=on-failure
