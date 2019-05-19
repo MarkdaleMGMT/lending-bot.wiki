@@ -128,4 +128,5 @@ sudo ufw allow <port>/tcp
 
 2. Access webportal : http://ipaddress:port/lendingbot.html
 
-
+> Every time any of the configuration is changed, the lending bot service needs to be restarted
+`sudo service exchange-lendingbot restart`
