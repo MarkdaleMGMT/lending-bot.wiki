@@ -23,15 +23,18 @@ pip 9.0.1 from /usr/lib/python2.7/dist-packages (python 2.7)
 ```
 
 ## Download source code
+We will be setting up two lending bots, one for Poloniex and the other for Bitfinex. Therefore, you need to repeat the steps in this section for both the exchanges.
 
-1. Go to your home directory and create a directory for lending bot
+
+1. Go to your home directory and create a directory for lending bot. Replace **_exchange_** with either **poloniex** or **bitfinex** in the command below
 ```
 cd ~
 mkdir lending-bot
-cd lending-bot
+cd exchange-lending-bot
 ```
 
 2. Download source code into the current directory
+
 
 ```
 git clone https://github.com/MarkdaleMGMT/lending-bot.git . 
@@ -58,5 +61,50 @@ nano default.cfg
 ```
 python2.7 lendingbot.py
 ```
+> You should now have 2 folders in your root directory: **_poloniex-lending-bot_** and **_bitfinex-lending-bot_**
 
 ## Run lending bot as a background service 
+The steps in this section also need to be repeated for both Poloniex and Bitfinex.
+
+1. Create a file for the service. Replace _**exchange**_ with either **poloniex** or **bitfinex**
+
+```
+nano /lib/systemd/system/exchange-lendingbot.service
+```
+
+2. Paste the following contents in the below file. Replace _**Exchange**_ with **Poloniex**/**Bitfinex** and _**exchange**_ with  **poloniex** / **bitfinex**
+
+```
+[Unit]
+Description=Exchange LendingBot service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python /root/exchange-lending-bot/lendingbot.py
+WorkingDirectory=/root/exchange-lending-bot
+RestartSec=10
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+3. Grant permissions to the service file. Replace _**exchange**_ with either **poloniex** or **bitfinex** in the command below
+```
+chmod 644 /lib/systemd/system/exchange-lendingbot.service
+
+```
+
+4. Start the service
+```
+sudo service exchange-lendingbot start
+```
+
+5. View the status of the service
+
+```
+sudo service exchange-lendingbot status
+```
+
+
