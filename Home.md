@@ -57,6 +57,19 @@ python2.7 lendingbot.py
 ```
 nano default.cfg
 ```
+
+Also, if you want to run a web portal to monitor the status of your lending bot, make sure the following config parameters are set as show below. Replace <port> with an unused port number
+
+```
+...
+jsonfile = www/botlog.json
+...
+startWebServer = true
+...
+customWebServerAddress = 0.0.0.0
+customWebServerPort = <port>
+```
+
 4. Run lending bot script once again to ensure that configurations were changed correctly.
 ```
 python2.7 lendingbot.py
@@ -93,7 +106,6 @@ WantedBy=multi-user.target
 3. Grant permissions to the service file. Replace _**exchange**_ with either **poloniex** or **bitfinex** in the command below
 ```
 chmod 644 /lib/systemd/system/exchange-lendingbot.service
-
 ```
 
 4. Start the service
@@ -106,5 +118,14 @@ sudo service exchange-lendingbot start
 ```
 sudo service exchange-lendingbot status
 ```
+
+## Setup a webportal
+
+1. Allow firewall access. Replace _**<port>**_ with the port number configured for that lending both
+```
+sudo ufw allow <port>/tcp
+```
+
+2. Access webportal : http://ipaddress:port/lendingbot.html
 
 
